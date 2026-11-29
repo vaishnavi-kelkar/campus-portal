@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+  creationTimestamp: "2026-11-29T06:46:03Z"
+  generation: 2
+  labels:
+    app: campus-portal
+  name: campus-portal
+  namespace: default
+  resourceVersion: "1560"
+  uid: dd1c318a-b2a3-4d1a-ac40-9fd0dd982f4c
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: campus-portal
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: campus-portal
+    spec:
+      containers:
+      - image: campus-portal:v1
+        imagePullPolicy: IfNotPresent
+        name: campus-portal
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: "2026-11-29T06:46:03Z"
+    lastUpdateTime: "2026-11-29T06:46:14Z"
+    message: ReplicaSet "campus-portal-7cd88c665" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-11-29T06:57:21Z"
+    lastUpdateTime: "2026-11-29T06:57:21Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 2
+  readyReplicas: 2
+  replicas: 2
+  terminatingReplicas: 0
+  updatedReplicas: 2
